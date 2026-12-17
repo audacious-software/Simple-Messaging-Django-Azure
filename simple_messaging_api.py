@@ -9,7 +9,7 @@ import six
 from azure.communication.sms import SmsClient
 
 from django.conf import settings
-from django.http import HttpResponse
+from django.http import HttpResponse, HttpRequest
 from django.utils import timezone
 
 from simple_messaging.models import IncomingMessage, OutgoingMessage, encrypt_value
@@ -73,6 +73,9 @@ def process_outgoing_message(outgoing_message, metadata=None): # pylint: disable
     return None
 
 def process_incoming_request(request): # pylint: disable=too-many-locals, too-many-branches, too-many-statements
+    if isinstance(request, HttpRequest) is False:
+        return None
+        
     if request.method == 'POST': # pylint: disable=too-many-nested-blocks
         try:
             events = json.loads(request.body)

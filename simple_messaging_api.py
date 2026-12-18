@@ -75,7 +75,7 @@ def process_outgoing_message(outgoing_message, metadata=None): # pylint: disable
 def process_incoming_request(request): # pylint: disable=too-many-locals, too-many-branches, too-many-statements
     if isinstance(request, HttpRequest) is False:
         return None
-        
+
     if request.method == 'POST': # pylint: disable=too-many-nested-blocks
         try:
             events = json.loads(request.body)
